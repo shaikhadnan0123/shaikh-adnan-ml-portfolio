@@ -76,11 +76,11 @@ export const TimelineSection: React.FC = () => {
   return (
     <section
       id="timeline"
-      className="relative w-full bg-[#121110] abhishek-grid py-24 sm:py-32 px-5 sm:px-8 lg:px-12 select-none overflow-hidden border-t border-white/[0.06]"
+      className="relative w-full bg-bgBase abhishek-grid py-24 sm:py-32 px-5 sm:px-8 lg:px-12 select-none overflow-hidden border-t border-line/[0.10] dark:border-white/[0.06] transition-colors duration-300"
     >
       {/* Background Soft Glows */}
-      <div className="absolute top-[25%] left-[-5%] w-[400px] h-[400px] rounded-full bg-[#f1903a]/08 blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-[20%] right-[-5%] w-[400px] h-[400px] rounded-full bg-[#2dd4bf]/06 blur-[140px] pointer-events-none" />
+      <div className="absolute top-[25%] left-[-5%] w-[400px] h-[400px] rounded-full bg-ember/[0.07] dark:bg-ember/[0.08] blur-[140px] pointer-events-none" />
+      <div className="absolute bottom-[20%] right-[-5%] w-[400px] h-[400px] rounded-full bg-teal/[0.05] dark:bg-teal/[0.06] blur-[140px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto relative z-10">
         
@@ -89,22 +89,22 @@ export const TimelineSection: React.FC = () => {
           <div>
             <FadeIn delay={0.1} y={20}>
               <div className="flex items-center gap-3 mb-4">
-                <span className="font-mono text-xs uppercase tracking-widest text-[#f1903a]">
+                <span className="font-mono text-xs uppercase tracking-widest text-ember">
                   05 // Career Journey
                 </span>
-                <div className="h-px w-12 bg-[#f1903a]/30" />
+                <div className="h-px w-12 bg-ember/30" />
               </div>
             </FadeIn>
 
             <FadeIn delay={0.15} y={20}>
-              <h2 className="font-display font-semibold text-3xl sm:text-4xl md:text-5xl tracking-[-0.03em] text-[#efece7]">
-                <span>Experience</span> <span className="text-[#8a857e]">// & Academic Track</span>
+              <h2 className="font-display font-semibold text-3xl sm:text-4xl md:text-5xl tracking-[-0.03em] text-fg">
+                <span>Experience</span> <span className="text-warmGrey">// & Academic Track</span>
               </h2>
             </FadeIn>
           </div>
 
           <FadeIn delay={0.2} y={15}>
-            <p className="font-mono text-xs text-[#8a857e] uppercase tracking-wider">
+            <p className="font-mono text-xs text-warmGrey uppercase tracking-wider">
               [ Verified Chronological Milestones ]
             </p>
           </FadeIn>
@@ -118,44 +118,44 @@ export const TimelineSection: React.FC = () => {
                 
                 {/* Left: Dates in Mono (~3 cols) */}
                 <div className="md:col-span-3 flex md:flex-col items-center md:items-end justify-between md:justify-start gap-2 pt-1 text-left md:text-right">
-                  <span className="font-mono text-xs font-semibold text-[#f1903a] tracking-wider uppercase">
+                  <span className="font-mono text-xs font-semibold text-ember tracking-wider uppercase">
                     {item.dates}
                   </span>
-                  <span className="font-mono text-[10px] text-[#2dd4bf] uppercase px-2 py-0.5 rounded bg-[#2dd4bf]/10 border border-[#2dd4bf]/20">
+                  <span className="font-mono text-[10px] text-teal uppercase px-2 py-0.5 rounded bg-teal/10 border border-teal/20">
                     {item.badge}
                   </span>
                 </div>
 
                 {/* Center: Vertical Line + Glowing Ember Dot (~1 col) */}
                 <div className="hidden md:flex md:col-span-1 justify-center relative self-stretch">
-                  <div className="w-px bg-white/10 h-full absolute top-3" />
-                  <div className="w-3.5 h-3.5 rounded-full bg-[#f1903a] shadow-[0_0_12px_#f1903a] z-10 mt-1.5 flex-shrink-0" />
+                  <div className="w-px bg-line/[0.14] dark:bg-white/10 h-full absolute top-3" />
+                  <div className="w-3.5 h-3.5 rounded-full bg-ember shadow-[0_0_12px_rgb(var(--color-ember))] z-10 mt-1.5 flex-shrink-0" />
                 </div>
 
                 {/* Right: Experience Content Card (~8 cols) */}
-                <div className="md:col-span-8 rounded-[24px] overflow-hidden border border-white/[0.08] hover:border-[#f1903a]/40 bg-[#181614]/90 backdrop-blur-md p-6 sm:p-8 transition-all duration-300 hover:shadow-[0_15px_40px_rgba(241,144,58,0.06)] group text-left">
+                <div className="md:col-span-8 rounded-[24px] overflow-hidden border border-line/[0.11] dark:border-white/[0.08] hover:border-ember/40 bg-card/90 backdrop-blur-md p-6 sm:p-8 transition-all duration-300 shadow-[0_6px_30px_rgba(27,22,18,0.04)] dark:shadow-none hover:shadow-[0_15px_40px_rgb(var(--color-ember)/0.08)] group text-left">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                    <h3 className="font-display font-semibold text-xl sm:text-2xl text-[#efece7] tracking-tight group-hover:text-white transition-colors">
+                    <h3 className="font-display font-semibold text-xl sm:text-2xl text-fg tracking-tight group-hover:text-ember transition-colors">
                       {item.role}
                     </h3>
-                    <div className="flex items-center gap-1.5 text-xs text-[#8a857e]">
-                      <MapPin size={13} className="text-[#f1903a]" />
+                    <div className="flex items-center gap-1.5 text-xs text-warmGrey">
+                      <MapPin size={13} className="text-ember" />
                       <span>{item.location}</span>
                     </div>
                   </div>
 
-                  <p className="font-sans text-sm font-medium text-[#f1903a] mb-4">
+                  <p className="font-sans text-sm font-medium text-ember mb-4">
                     {item.company}
                   </p>
 
-                  <p className="font-sans text-sm text-[#8a857e] leading-relaxed mb-5">
+                  <p className="font-sans text-sm text-warmGrey leading-relaxed mb-5">
                     {item.description}
                   </p>
 
-                  <div className="flex flex-col gap-2 pt-3 border-t border-white/[0.06]">
+                  <div className="flex flex-col gap-2 pt-3 border-t border-line/[0.08] dark:border-white/[0.06]">
                     {item.bullets.map((bullet, bIdx) => (
-                      <div key={bIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#efece7]/85">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#f1903a] mt-2 flex-shrink-0" />
+                      <div key={bIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-fg/85">
+                        <span className="w-1.5 h-1.5 rounded-full bg-ember mt-2 flex-shrink-0" />
                         <span>{bullet}</span>
                       </div>
                     ))}

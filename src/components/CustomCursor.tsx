@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { motion, useSpring } from 'framer-motion';
+import { useTheme } from '../context/themeContext';
 
 export const CustomCursor: React.FC = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [isHovering, setIsHovering] = useState(false);
+  const { theme } = useTheme();
   const [isTouchDevice] = useState(() => {
     if (typeof window === 'undefined') return false;
     return !window.matchMedia('(pointer: fine)').matches;
@@ -68,6 +70,9 @@ export const CustomCursor: React.FC = () => {
 
   if (isTouchDevice) return null;
 
+  const hoverColor = theme === 'dark' ? '#f1903a' : '#ab4800';
+  const defaultColor = theme === 'dark' ? '#efece7' : '#1b1612';
+
   return (
     <>
       {/* Outer trail ring */}
@@ -82,7 +87,7 @@ export const CustomCursor: React.FC = () => {
           height: isHovering ? 56 : 36,
         }}
         transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-        className="fixed top-0 left-0 rounded-full border border-[#f1903a]/40 pointer-events-none z-[9999] -translate-x-1/2 -translate-y-1/2 mix-blend-difference"
+        className="fixed top-0 left-0 rounded-full border border-ember/50 pointer-events-none z-[9999] -translate-x-1/2 -translate-y-1/2"
       />
       {/* Inner dot */}
       <motion.div
@@ -94,7 +99,7 @@ export const CustomCursor: React.FC = () => {
         animate={{
           width: isHovering ? 8 : 5,
           height: isHovering ? 8 : 5,
-          backgroundColor: isHovering ? '#f1903a' : '#efece7',
+          backgroundColor: isHovering ? hoverColor : defaultColor,
         }}
         transition={{ type: 'spring', stiffness: 500, damping: 28 }}
         className="fixed top-0 left-0 rounded-full pointer-events-none z-[9999] -translate-x-1/2 -translate-y-1/2"

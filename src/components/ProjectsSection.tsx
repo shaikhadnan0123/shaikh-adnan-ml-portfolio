@@ -10,7 +10,7 @@ interface Project {
   description: string;
   highlights: string[];
   stack: string[];
-  metrics: { label: string; value: string; color: string }[];
+  metrics: { label: string; value: string; colorClass: string }[];
   githubUrl: string;
   liveUrl?: string;
   badge: string;
@@ -31,9 +31,9 @@ const projectsData: Project[] = [
     ],
     stack: ['Python', 'FastAPI', 'ChromaDB', 'React', 'Neon PostgreSQL', 'SQLAlchemy', 'JWT / Argon2', 'Vercel'],
     metrics: [
-      { label: 'Retrieval Latency', value: '< 180ms', color: '#2dd4bf' },
-      { label: 'Context Grounding', value: '100%', color: '#f1903a' },
-      { label: 'Security Standard', value: 'Argon2id', color: '#a855f7' },
+      { label: 'Retrieval Latency', value: '< 180ms', colorClass: 'text-teal' },
+      { label: 'Context Grounding', value: '100%', colorClass: 'text-ember' },
+      { label: 'Security Standard', value: 'Argon2id', colorClass: 'text-purple' },
     ],
     githubUrl: 'https://github.com/shaikhadnan0123',
     liveUrl: 'https://github.com/shaikhadnan0123',
@@ -53,9 +53,9 @@ const projectsData: Project[] = [
     ],
     stack: ['Python', 'Flask', 'Google Gemini', 'NVIDIA cuDF', 'Google BigQuery', 'Docker', 'Render'],
     metrics: [
-      { label: 'Processing Speedup', value: '18.5x', color: '#f1903a' },
-      { label: 'Record Capacity', value: '100k+', color: '#2dd4bf' },
-      { label: 'Cloud Persistence', value: 'BigQuery', color: '#a855f7' },
+      { label: 'Processing Speedup', value: '18.5x', colorClass: 'text-ember' },
+      { label: 'Record Capacity', value: '100k+', colorClass: 'text-teal' },
+      { label: 'Cloud Persistence', value: 'BigQuery', colorClass: 'text-purple' },
     ],
     githubUrl: 'https://github.com/shaikhadnan0123',
     liveUrl: 'https://github.com/shaikhadnan0123',
@@ -75,9 +75,9 @@ const projectsData: Project[] = [
     ],
     stack: ['Python', 'Scikit-learn', 'NumPy', 'Flask', 'React', 'Docker', 'Render', 'Vercel'],
     metrics: [
-      { label: 'Training Corpus', value: '47,840', color: '#efece7' },
-      { label: 'Variance Explained (R²)', value: '0.51', color: '#f1903a' },
-      { label: 'Mean Absolute Error', value: '$38.55', color: '#2dd4bf' },
+      { label: 'Training Corpus', value: '47,840', colorClass: 'text-fg' },
+      { label: 'Variance Explained (R²)', value: '0.51', colorClass: 'text-ember' },
+      { label: 'Mean Absolute Error', value: '$38.55', colorClass: 'text-teal' },
     ],
     githubUrl: 'https://github.com/shaikhadnan0123',
     liveUrl: 'https://github.com/shaikhadnan0123',
@@ -97,9 +97,9 @@ const projectsData: Project[] = [
     ],
     stack: ['Python', 'PyTorch', 'TensorFlow', 'OpenCV', 'FastAPI', 'Matplotlib', 'Docker'],
     metrics: [
-      { label: 'Diagnostic Classes', value: '4 Types', color: '#a855f7' },
-      { label: 'Inference Latency', value: '< 95ms', color: '#2dd4bf' },
-      { label: 'Framework', value: 'PyTorch / TF', color: '#f1903a' },
+      { label: 'Diagnostic Classes', value: '4 Types', colorClass: 'text-purple' },
+      { label: 'Inference Latency', value: '< 95ms', colorClass: 'text-teal' },
+      { label: 'Framework', value: 'PyTorch / TF', colorClass: 'text-ember' },
     ],
     githubUrl: 'https://github.com/shaikhadnan0123',
     liveUrl: 'https://github.com/shaikhadnan0123',
@@ -111,11 +111,11 @@ export const ProjectsSection: React.FC = () => {
   return (
     <section
       id="projects"
-      className="relative w-full bg-[#121110] abhishek-grid py-24 sm:py-32 px-5 sm:px-8 lg:px-12 select-none overflow-hidden border-t border-white/[0.06]"
+      className="relative w-full bg-bgBase abhishek-grid py-24 sm:py-32 px-5 sm:px-8 lg:px-12 select-none overflow-hidden border-t border-line/[0.10] dark:border-white/[0.06] transition-colors duration-300"
     >
       {/* Background Radial Glows */}
-      <div className="absolute top-[15%] left-[-5%] w-[450px] h-[450px] rounded-full bg-[#f1903a]/08 blur-[150px] pointer-events-none" />
-      <div className="absolute bottom-[20%] right-[-5%] w-[450px] h-[450px] rounded-full bg-[#14b8a6]/06 blur-[150px] pointer-events-none" />
+      <div className="absolute top-[15%] left-[-5%] w-[450px] h-[450px] rounded-full bg-ember/[0.07] dark:bg-ember/[0.08] blur-[150px] pointer-events-none" />
+      <div className="absolute bottom-[20%] right-[-5%] w-[450px] h-[450px] rounded-full bg-teal/[0.05] dark:bg-teal/[0.06] blur-[150px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto relative z-10">
         
@@ -124,22 +124,22 @@ export const ProjectsSection: React.FC = () => {
           <div>
             <FadeIn delay={0.1} y={20}>
               <div className="flex items-center gap-3 mb-4">
-                <span className="font-mono text-xs uppercase tracking-widest text-[#f1903a]">
+                <span className="font-mono text-xs uppercase tracking-widest text-ember">
                   03 // Selected Work
                 </span>
-                <div className="h-px w-12 bg-[#f1903a]/30" />
+                <div className="h-px w-12 bg-ember/30" />
               </div>
             </FadeIn>
 
             <FadeIn delay={0.15} y={20}>
-              <h2 className="font-display font-semibold text-3xl sm:text-4xl md:text-5xl tracking-[-0.03em] text-[#efece7]">
-                <span>Featured</span> <span className="text-[#8a857e]">// Case Studies</span>
+              <h2 className="font-display font-semibold text-3xl sm:text-4xl md:text-5xl tracking-[-0.03em] text-fg">
+                <span>Featured</span> <span className="text-warmGrey">// Case Studies</span>
               </h2>
             </FadeIn>
           </div>
 
           <FadeIn delay={0.2} y={15}>
-            <p className="font-mono text-xs text-[#8a857e] uppercase tracking-wider">
+            <p className="font-mono text-xs text-warmGrey uppercase tracking-wider">
               [ 04 Production-grade ML & Full-Stack Projects ]
             </p>
           </FadeIn>
@@ -149,10 +149,10 @@ export const ProjectsSection: React.FC = () => {
         <div className="flex flex-col gap-10 sm:gap-14">
           {projectsData.map((project, index) => (
             <FadeIn key={project.num} delay={index * 0.1} y={30} className="w-full">
-              <div className="group relative rounded-[28px] overflow-hidden border border-white/[0.08] hover:border-[#f1903a]/40 bg-[#181614]/90 backdrop-blur-md transition-all duration-500 hover:shadow-[0_20px_50px_rgba(241,144,58,0.08)]">
+              <div className="group relative rounded-[28px] overflow-hidden border border-line/[0.11] dark:border-white/[0.08] hover:border-ember/40 bg-card/90 backdrop-blur-md transition-all duration-500 shadow-[0_6px_30px_rgba(27,22,18,0.04)] dark:shadow-none hover:shadow-[0_20px_50px_rgb(var(--color-ember)/0.09)]">
                 
                 {/* Subtle Inner Gradient on Hover */}
-                <div className="absolute inset-0 bg-gradient-to-br from-[#f1903a]/[0.03] via-transparent to-white/[0.01] opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+                <div className="absolute inset-0 bg-gradient-to-br from-ember/[0.03] via-transparent to-fg/[0.01] opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
                 <div className="p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
                   
@@ -162,36 +162,36 @@ export const ProjectsSection: React.FC = () => {
                       {/* Top Meta Line: Index, Category, Badge */}
                       <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
                         <div className="flex items-center gap-3">
-                          <span className="font-mono text-xs text-[#f1903a] font-semibold tracking-wider">
+                          <span className="font-mono text-xs text-ember font-semibold tracking-wider">
                             {project.num}
                           </span>
-                          <span className="font-mono text-[11px] uppercase tracking-wider text-[#8a857e]">
+                          <span className="font-mono text-[11px] uppercase tracking-wider text-warmGrey">
                             {project.category}
                           </span>
                         </div>
-                        <span className="font-mono text-[10px] uppercase tracking-widest text-[#2dd4bf] px-2.5 py-1 rounded bg-[#2dd4bf]/10 border border-[#2dd4bf]/20">
+                        <span className="font-mono text-[10px] uppercase tracking-widest text-teal px-2.5 py-1 rounded bg-teal/10 border border-teal/20">
                           {project.badge}
                         </span>
                       </div>
 
                       {/* Project Title & Tagline */}
-                      <h3 className="font-display font-semibold text-2xl sm:text-3xl text-[#efece7] group-hover:text-white transition-colors duration-200 mb-2 tracking-tight">
+                      <h3 className="font-display font-semibold text-2xl sm:text-3xl text-fg group-hover:text-ember transition-colors duration-200 mb-2 tracking-tight">
                         {project.name}
                       </h3>
-                      <p className="font-sans text-xs sm:text-sm text-[#f1903a] font-medium tracking-wide mb-4">
+                      <p className="font-sans text-xs sm:text-sm text-ember font-medium tracking-wide mb-4">
                         {project.tagline}
                       </p>
 
                       {/* Description */}
-                      <p className="font-sans text-sm sm:text-base text-[#8a857e] leading-relaxed mb-6">
+                      <p className="font-sans text-sm sm:text-base text-warmGrey leading-relaxed mb-6">
                         {project.description}
                       </p>
 
                       {/* Technical Highlights / Metrics */}
                       <div className="flex flex-col gap-2.5 mb-8">
                         {project.highlights.map((highlight, hIdx) => (
-                          <div key={hIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#efece7]/85">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#f1903a] mt-2 flex-shrink-0" />
+                          <div key={hIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-fg/85">
+                            <span className="w-1.5 h-1.5 rounded-full bg-ember mt-2 flex-shrink-0" />
                             <span>{highlight}</span>
                           </div>
                         ))}
@@ -199,12 +199,12 @@ export const ProjectsSection: React.FC = () => {
                     </div>
 
                     {/* Bottom: Stack Badges & CTA Links */}
-                    <div className="flex flex-col gap-5 pt-4 border-t border-white/[0.06]">
+                    <div className="flex flex-col gap-5 pt-4 border-t border-line/[0.08] dark:border-white/[0.06]">
                       <div className="flex flex-wrap gap-2">
                         {project.stack.map((tech, tIdx) => (
                           <span
                             key={tIdx}
-                            className="px-2.5 py-1 rounded bg-[#121110] border border-white/[0.06] font-mono text-[11px] text-[#8a857e] tracking-wider uppercase group-hover:border-white/[0.12] transition-colors"
+                            className="px-2.5 py-1 rounded bg-inset dark:bg-bgBase border border-line/[0.10] dark:border-white/[0.06] font-mono text-[11px] text-warmGrey tracking-wider uppercase group-hover:border-line/[0.18] dark:group-hover:border-white/[0.12] transition-colors"
                           >
                             {tech}
                           </span>
@@ -216,7 +216,7 @@ export const ProjectsSection: React.FC = () => {
                           href={project.githubUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 bg-[#efece7] text-[#121110] hover:bg-[#f1903a] font-medium text-xs uppercase font-mono tracking-wider px-5 py-2.5 rounded-full transition-all duration-300 hover:scale-105 active:scale-95 shadow-sm"
+                          className="inline-flex items-center gap-1.5 bg-fg text-bgBase hover:bg-ember hover:text-[#faf7f2] dark:hover:text-[#121110] font-medium text-xs uppercase font-mono tracking-wider px-5 py-2.5 rounded-full transition-all duration-300 hover:scale-105 active:scale-95 shadow-sm"
                         >
                           <span>Live Demo / Code</span>
                           <ArrowUpRight size={14} />
@@ -226,7 +226,7 @@ export const ProjectsSection: React.FC = () => {
                           href={project.githubUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-[#8a857e] hover:text-[#efece7] transition-colors px-3 py-2"
+                          className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-warmGrey hover:text-fg transition-colors px-3 py-2"
                         >
                           <Github size={15} />
                           <span>Repository</span>
@@ -236,16 +236,16 @@ export const ProjectsSection: React.FC = () => {
                   </div>
 
                   {/* Right Column (5 cols): Visual Metrics & Architecture Panel */}
-                  <div className="lg:col-span-5 flex flex-col justify-between rounded-2xl bg-[#121110]/90 border border-white/[0.06] p-5 sm:p-6 text-left">
+                  <div className="lg:col-span-5 flex flex-col justify-between rounded-2xl bg-inset/80 dark:bg-bgBase/90 border border-line/[0.10] dark:border-white/[0.06] p-5 sm:p-6 text-left">
                     <div>
                       {/* Terminal-like Header */}
-                      <div className="flex items-center justify-between pb-4 mb-5 border-b border-white/[0.06]">
+                      <div className="flex items-center justify-between pb-4 mb-5 border-b border-line/[0.08] dark:border-white/[0.06]">
                         <div className="flex items-center gap-2">
-                          <span className="w-2.5 h-2.5 rounded-full bg-[#f1903a]" />
-                          <span className="w-2.5 h-2.5 rounded-full bg-[#2dd4bf]" />
-                          <span className="w-2.5 h-2.5 rounded-full bg-[#a855f7]" />
+                          <span className="w-2.5 h-2.5 rounded-full bg-ember" />
+                          <span className="w-2.5 h-2.5 rounded-full bg-teal" />
+                          <span className="w-2.5 h-2.5 rounded-full bg-purple" />
                         </div>
-                        <span className="font-mono text-[10px] uppercase tracking-widest text-[#8a857e]">
+                        <span className="font-mono text-[10px] uppercase tracking-widest text-warmGrey">
                           SYSTEM SPECIFICATION
                         </span>
                       </div>
@@ -255,14 +255,13 @@ export const ProjectsSection: React.FC = () => {
                         {project.metrics.map((metric, mIdx) => (
                           <div
                             key={mIdx}
-                            className="p-3.5 rounded-xl bg-white/[0.02] border border-white/[0.04] flex items-center justify-between"
+                            className="p-3.5 rounded-xl bg-card/85 dark:bg-white/[0.02] border border-line/[0.08] dark:border-white/[0.04] flex items-center justify-between"
                           >
-                            <span className="font-mono text-xs text-[#8a857e] uppercase tracking-wider">
+                            <span className="font-mono text-xs text-warmGrey uppercase tracking-wider">
                               {metric.label}
                             </span>
                             <span
-                              className="font-display font-bold text-base sm:text-lg tracking-tight"
-                              style={{ color: metric.color }}
+                              className={`font-display font-bold text-base sm:text-lg tracking-tight ${metric.colorClass}`}
                             >
                               {metric.value}
                             </span>
@@ -272,15 +271,15 @@ export const ProjectsSection: React.FC = () => {
                     </div>
 
                     {/* Architecture Feature Highlight */}
-                    <div className="p-4 rounded-xl bg-[#181614] border border-white/[0.06] flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-lg bg-[#f1903a]/10 text-[#f1903a] flex items-center justify-center flex-shrink-0">
+                    <div className="p-4 rounded-xl bg-card border border-line/[0.10] dark:border-white/[0.06] flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-lg bg-ember/10 text-ember flex items-center justify-center flex-shrink-0">
                         <Cpu size={20} />
                       </div>
                       <div>
-                        <span className="block font-mono text-[10px] uppercase text-[#8a857e] tracking-wider">
+                        <span className="block font-mono text-[10px] uppercase text-warmGrey tracking-wider">
                           DEPLOYMENT PIPELINE
                         </span>
-                        <span className="block font-sans text-xs text-[#efece7] font-medium">
+                        <span className="block font-sans text-xs text-fg font-medium">
                           Containerized Microservice Architecture
                         </span>
                       </div>

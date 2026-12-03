@@ -2,6 +2,14 @@ import React from 'react';
 import { FadeIn } from './FadeIn';
 import { Brain, Sparkles, Server, Database } from 'lucide-react';
 
+type AccentToken = 'ember' | 'teal' | 'purple';
+
+const accentVarMap: Record<AccentToken, string> = {
+  ember: '--color-ember',
+  teal: '--color-teal',
+  purple: '--color-purple',
+};
+
 interface SkillItem {
   name: string;
   rating: number; // 1 to 5
@@ -12,7 +20,7 @@ interface SkillCategory {
   monoLabel: string;
   description: string;
   icon: React.ReactNode;
-  accentColor: string;
+  accent: AccentToken;
   skills: SkillItem[];
 }
 
@@ -22,7 +30,7 @@ const skillCategories: SkillCategory[] = [
     monoLabel: 'MODEL ARCHITECTURES // EVALUATION',
     description: 'Mathematical algorithmic foundations, gradient descent, feature tuning, and neural network training.',
     icon: <Brain size={22} />,
-    accentColor: '#f1903a', // Ember
+    accent: 'ember',
     skills: [
       { name: 'PyTorch & Neural Networks', rating: 5 },
       { name: 'Scikit-learn & Tabular Pipelines', rating: 5 },
@@ -37,7 +45,7 @@ const skillCategories: SkillCategory[] = [
     monoLabel: 'RAG // SEMANTIC EMBEDDINGS',
     description: 'Contextual groundings, vector databases, prompt engineering, and multimodal LLM APIs.',
     icon: <Sparkles size={22} />,
-    accentColor: '#2dd4bf', // Teal
+    accent: 'teal',
     skills: [
       { name: 'Gemini API & LLM Reasoning', rating: 5 },
       { name: 'RAG Architecture & Chunking', rating: 5 },
@@ -52,7 +60,7 @@ const skillCategories: SkillCategory[] = [
     monoLabel: 'MICROSERVICES // AUTHENTICATION',
     description: 'High-concurrency microservices, JWT authentication, containerization, and REST interfaces.',
     icon: <Server size={22} />,
-    accentColor: '#a855f7', // Purple
+    accent: 'purple',
     skills: [
       { name: 'FastAPI REST Microservices', rating: 5 },
       { name: 'Flask API Development', rating: 5 },
@@ -67,7 +75,7 @@ const skillCategories: SkillCategory[] = [
     monoLabel: 'GPU PIPELINES // CLUSTER INFRA',
     description: 'Hardware-accelerated analytics, serverless relational databases, and enterprise data warehouses.',
     icon: <Database size={22} />,
-    accentColor: '#f1903a', // Ember
+    accent: 'ember',
     skills: [
       { name: 'NVIDIA cuDF (GPU Acceleration)', rating: 5 },
       { name: 'Pandas & NumPy Vectorization', rating: 5 },
@@ -80,7 +88,8 @@ const skillCategories: SkillCategory[] = [
 ];
 
 // Helper component for the 5-bar ratings
-const RatingBars: React.FC<{ rating: number; color: string }> = ({ rating, color }) => {
+const RatingBars: React.FC<{ rating: number; accent: AccentToken }> = ({ rating, accent }) => {
+  const cssVar = accentVarMap[accent];
   return (
     <div className="flex items-center gap-1.5">
       {[1, 2, 3, 4, 5].map((bar) => {
@@ -90,8 +99,10 @@ const RatingBars: React.FC<{ rating: number; color: string }> = ({ rating, color
             key={bar}
             className="w-3.5 h-1.5 rounded-sm transition-all duration-300"
             style={{
-              backgroundColor: isFilled ? color : 'rgba(255, 255, 255, 0.08)',
-              boxShadow: isFilled ? `0 0 8px ${color}33` : 'none',
+              backgroundColor: isFilled
+                ? `rgb(var(${cssVar}))`
+                : 'rgb(var(--color-border) / 0.11)',
+              boxShadow: isFilled ? `0 0 8px rgb(var(${cssVar}) / 0.25)` : 'none',
             }}
           />
         );
@@ -104,11 +115,11 @@ export const SkillsSection: React.FC = () => {
   return (
     <section
       id="skills"
-      className="relative w-full bg-[#121110] abhishek-grid py-24 sm:py-32 px-5 sm:px-8 lg:px-12 select-none overflow-hidden border-t border-white/[0.06]"
+      className="relative w-full bg-bgBase abhishek-grid py-24 sm:py-32 px-5 sm:px-8 lg:px-12 select-none overflow-hidden border-t border-line/[0.10] dark:border-white/[0.06] transition-colors duration-300"
     >
       {/* Background Glows */}
-      <div className="absolute top-[20%] right-[-5%] w-[450px] h-[450px] rounded-full bg-[#a855f7]/07 blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-[20%] left-[-5%] w-[450px] h-[450px] rounded-full bg-[#f1903a]/08 blur-[140px] pointer-events-none" />
+      <div className="absolute top-[20%] right-[-5%] w-[450px] h-[450px] rounded-full bg-purple/[0.05] dark:bg-purple/[0.07] blur-[140px] pointer-events-none" />
+      <div className="absolute bottom-[20%] left-[-5%] w-[450px] h-[450px] rounded-full bg-ember/[0.07] dark:bg-ember/[0.08] blur-[140px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto relative z-10">
         
@@ -117,30 +128,30 @@ export const SkillsSection: React.FC = () => {
           <div>
             <FadeIn delay={0.1} y={20}>
               <div className="flex items-center gap-3 mb-4">
-                <span className="font-mono text-xs uppercase tracking-widest text-[#f1903a]">
+                <span className="font-mono text-xs uppercase tracking-widest text-ember">
                   04 // Technical Arsenal
                 </span>
-                <div className="h-px w-12 bg-[#f1903a]/30" />
+                <div className="h-px w-12 bg-ember/30" />
               </div>
             </FadeIn>
 
             <FadeIn delay={0.15} y={20}>
-              <h2 className="font-display font-semibold text-3xl sm:text-4xl md:text-5xl tracking-[-0.03em] text-[#efece7]">
-                <span>Core Capabilities</span> <span className="text-[#8a857e]">// & 5-Bar Tooling</span>
+              <h2 className="font-display font-semibold text-3xl sm:text-4xl md:text-5xl tracking-[-0.03em] text-fg">
+                <span>Core Capabilities</span> <span className="text-warmGrey">// & 5-Bar Tooling</span>
               </h2>
             </FadeIn>
           </div>
 
           <FadeIn delay={0.2} y={15}>
-            <div className="flex items-center gap-4 font-mono text-xs text-[#8a857e]">
+            <div className="flex items-center gap-4 font-mono text-xs text-warmGrey">
               <span className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-[#f1903a]" /> ML/Data
+                <span className="w-2 h-2 rounded-full bg-ember" /> ML/Data
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-[#2dd4bf]" /> GenAI
+                <span className="w-2 h-2 rounded-full bg-teal" /> GenAI
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-[#a855f7]" /> Backend
+                <span className="w-2 h-2 rounded-full bg-purple" /> Backend
               </span>
             </div>
           </FadeIn>
@@ -148,61 +159,64 @@ export const SkillsSection: React.FC = () => {
 
         {/* 2-Column Skills Cards Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {skillCategories.map((category, index) => (
-            <FadeIn key={category.title} delay={index * 0.1} y={30} className="w-full">
-              <div className="h-full rounded-[28px] overflow-hidden border border-white/[0.08] hover:border-[#f1903a]/40 bg-[#181614]/90 backdrop-blur-md p-6 sm:p-8 flex flex-col justify-between transition-all duration-500 hover:shadow-[0_20px_50px_rgba(241,144,58,0.06)] group">
-                
-                <div>
-                  {/* Card Header: Icon & Mono Label */}
-                  <div className="flex items-center justify-between mb-4">
-                    <div
-                      className="w-12 h-12 rounded-xl flex items-center justify-center border border-white/10"
-                      style={{
-                        backgroundColor: `${category.accentColor}12`,
-                        color: category.accentColor,
-                      }}
-                    >
-                      {category.icon}
+          {skillCategories.map((category, index) => {
+            const cssVar = accentVarMap[category.accent];
+            return (
+              <FadeIn key={category.title} delay={index * 0.1} y={30} className="w-full">
+                <div className="h-full rounded-[28px] overflow-hidden border border-line/[0.11] dark:border-white/[0.08] hover:border-ember/40 bg-card/90 backdrop-blur-md p-6 sm:p-8 flex flex-col justify-between transition-all duration-500 shadow-[0_6px_30px_rgba(27,22,18,0.04)] dark:shadow-none hover:shadow-[0_20px_50px_rgb(var(--color-ember)/0.07)] group">
+                  
+                  <div>
+                    {/* Card Header: Icon & Mono Label */}
+                    <div className="flex items-center justify-between mb-4">
+                      <div
+                        className="w-12 h-12 rounded-xl flex items-center justify-center border border-line/[0.10] dark:border-white/10"
+                        style={{
+                          backgroundColor: `rgb(var(${cssVar}) / 0.12)`,
+                          color: `rgb(var(${cssVar}))`,
+                        }}
+                      >
+                        {category.icon}
+                      </div>
+
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-warmGrey px-2.5 py-1 rounded bg-inset dark:bg-bgBase border border-line/[0.10] dark:border-white/[0.06]">
+                        {category.monoLabel}
+                      </span>
                     </div>
 
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#8a857e] px-2.5 py-1 rounded bg-[#121110] border border-white/[0.06]">
-                      {category.monoLabel}
-                    </span>
+                    {/* Title & Description */}
+                    <h3 className="font-display font-semibold text-xl text-fg mb-2 tracking-tight group-hover:text-ember transition-colors">
+                      {category.title}
+                    </h3>
+                    <p className="font-sans text-xs sm:text-sm text-warmGrey leading-relaxed mb-6">
+                      {category.description}
+                    </p>
+
+                    {/* Skill Items List with 5-Bar Ratings */}
+                    <div className="flex flex-col gap-3.5">
+                      {category.skills.map((skill, sIdx) => (
+                        <div
+                          key={sIdx}
+                          className="flex items-center justify-between p-2.5 rounded-xl bg-inset/70 dark:bg-white/[0.02] border border-line/[0.08] dark:border-white/[0.03] hover:border-line/[0.16] dark:hover:border-white/[0.08] transition-colors"
+                        >
+                          <span className="font-sans text-xs sm:text-sm text-fg/90 font-medium">
+                            {skill.name}
+                          </span>
+                          <RatingBars rating={skill.rating} accent={category.accent} />
+                        </div>
+                      ))}
+                    </div>
                   </div>
 
-                  {/* Title & Description */}
-                  <h3 className="font-display font-semibold text-xl text-[#efece7] mb-2 tracking-tight group-hover:text-white transition-colors">
-                    {category.title}
-                  </h3>
-                  <p className="font-sans text-xs sm:text-sm text-[#8a857e] leading-relaxed mb-6">
-                    {category.description}
-                  </p>
-
-                  {/* Skill Items List with 5-Bar Ratings */}
-                  <div className="flex flex-col gap-3.5">
-                    {category.skills.map((skill, sIdx) => (
-                      <div
-                        key={sIdx}
-                        className="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.03] hover:border-white/[0.08] transition-colors"
-                      >
-                        <span className="font-sans text-xs sm:text-sm text-[#efece7]/90 font-medium">
-                          {skill.name}
-                        </span>
-                        <RatingBars rating={skill.rating} color={category.accentColor} />
-                      </div>
-                    ))}
+                  {/* Bottom Status Line */}
+                  <div className="mt-8 pt-4 border-t border-line/[0.08] dark:border-white/[0.06] flex items-center justify-between text-[11px] font-mono text-warmGrey">
+                    <span>VERIFIED PROFICIENCY</span>
+                    <span style={{ color: `rgb(var(${cssVar}))` }}>TIER 1 PRODUCTION</span>
                   </div>
-                </div>
 
-                {/* Bottom Status Line */}
-                <div className="mt-8 pt-4 border-t border-white/[0.06] flex items-center justify-between text-[11px] font-mono text-[#8a857e]">
-                  <span>VERIFIED PROFICIENCY</span>
-                  <span style={{ color: category.accentColor }}>TIER 1 PRODUCTION</span>
                 </div>
-
-              </div>
-            </FadeIn>
-          ))}
+              </FadeIn>
+            );
+          })}
         </div>
 
       </div>
