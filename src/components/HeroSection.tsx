@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, FileText } from 'lucide-react';
 import { FadeIn } from './FadeIn';
+import { AsteriskStar } from './AsteriskStar';
 import { useTheme } from '../context/themeContext';
 
 const rotatingPhrases = [
@@ -142,9 +143,16 @@ export const HeroSection: React.FC = () => {
           {/* Section Mono Label */}
           <FadeIn delay={0.1} y={20}>
             <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-fg/[0.03] border border-line/[0.10] dark:border-white/[0.08] backdrop-blur-md mb-6 w-fit">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-teal" />
+              <span className="relative flex items-center justify-center w-[10px] h-[10px] flex-shrink-0">
+                <span
+                  aria-hidden="true"
+                  className="availability-dot absolute inset-0 rounded-full"
+                  style={{ backgroundColor: 'var(--green-lime)' }}
+                />
+                <span
+                  className="relative inline-flex w-[10px] h-[10px] rounded-full"
+                  style={{ backgroundColor: 'var(--green-lime)' }}
+                />
               </span>
               <span className="font-mono text-xs uppercase tracking-wider text-fg/80">
                 01 // Machine Learning Engineer
@@ -154,25 +162,39 @@ export const HeroSection: React.FC = () => {
 
           {/* Two-Tone Headline with Rotating Ember Word */}
           <FadeIn delay={0.2} y={25}>
-            <h1 className="font-display font-semibold text-[clamp(2.5rem,6.8vw,5.5rem)] tracking-[-0.045em] leading-[0.98] text-fg mb-6">
-              <span>I engineer</span> <br />
-              <span className="text-warmGrey">predictive models &</span> <br />
-              <span className="inline-block min-h-[1.1em]">
-                <AnimatePresence mode="wait">
-                  <motion.span
-                    key={rotatingPhrases[index]}
-                    initial={{ opacity: 0, y: 15 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -15 }}
-                    transition={{ duration: 0.35, ease: 'easeOut' }}
-                    className="bg-gradient-to-r from-fg via-emberSoft to-ember bg-clip-text text-transparent inline-block"
-                  >
-                    {rotatingPhrases[index]}
-                  </motion.span>
-                </AnimatePresence>
-              </span> <br />
-              <span className="text-warmGrey">for real-world scale.</span>
-            </h1>
+            <div className="flex items-start gap-3 sm:gap-4 mb-6">
+              <AsteriskStar
+                size={36}
+                color="var(--green-lime)"
+                speed={12}
+                className="flex-shrink-0 mt-1 sm:mt-2 md:mt-4 lg:mt-6 w-8 h-8 sm:w-9 sm:h-9 lg:w-10 lg:h-10"
+              />
+              <h1 className="font-display font-semibold text-[clamp(2.5rem,6.8vw,5.5rem)] tracking-[-0.045em] leading-[0.98] text-fg">
+                <span>I engineer</span> <br />
+                <span className="text-warmGrey">predictive models &</span> <br />
+                <span className="inline-block min-h-[1.1em]">
+                  <AnimatePresence mode="wait">
+                    <motion.span
+                      key={rotatingPhrases[index]}
+                      initial={{ opacity: 0, y: 15 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -15 }}
+                      transition={{ duration: 0.35, ease: 'easeOut' }}
+                      className="bg-gradient-to-r from-fg via-emberSoft to-ember bg-clip-text text-transparent inline-block"
+                    >
+                      {rotatingPhrases[index]}
+                    </motion.span>
+                  </AnimatePresence>
+                </span> <br />
+                <span className="text-warmGrey">
+                  for real-world{' '}
+                  <em className="italic" style={{ color: 'var(--green-lime)' }}>
+                    scale
+                  </em>
+                  .
+                </span>
+              </h1>
+            </div>
           </FadeIn>
 
           {/* Narrative Bio */}
