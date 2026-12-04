@@ -242,9 +242,6 @@
    ASTERISK STAR & GREEN ACCENT MOTION
    ================================ */
 @keyframes asterisk-spin {
-  from {
-    transform: rotate(0deg);
-  }
   to {
     transform: rotate(360deg);
   }
@@ -262,6 +259,7 @@
 }
 
 .asterisk-star {
+  transform-origin: center;
   animation: asterisk-spin 12s linear infinite;
   will-change: transform;
 }

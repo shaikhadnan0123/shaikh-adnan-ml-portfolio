@@ -26,7 +26,8 @@ export const AsteriskStar: React.FC<AsteriskStarProps> = ({
       className={`asterisk-star ${className}`}
       style={{
         color,
-        animationDuration: `${speed}s`,
+        transformOrigin: 'center',
+        animation: `asterisk-spin ${speed}s linear infinite`,
       }}
     >
       {SPOKE_ANGLES.map((angle) => (

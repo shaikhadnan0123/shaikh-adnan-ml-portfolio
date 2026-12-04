@@ -187,11 +187,11 @@ export const HeroSection: React.FC = () => {
                   </AnimatePresence>
                 </span> <br />
                 <span className="text-warmGrey">
-                  for real-world{' '}
+                  for{' '}
                   <em className="italic" style={{ color: 'var(--green-lime)' }}>
-                    scale
-                  </em>
-                  .
+                    real-world
+                  </em>{' '}
+                  scale.
                 </span>
               </h1>
             </div>

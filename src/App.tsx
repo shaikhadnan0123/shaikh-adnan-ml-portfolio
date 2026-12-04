@@ -13,7 +13,7 @@ import { CertificationsSection } from './components/CertificationsSection';
 import { CodingProfilesSection } from './components/CodingProfilesSection';
 import { FadeIn } from './components/FadeIn';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
-import { AsteriskStar } from './components/AsteriskStar';
+import { ImpactBand } from './components/ImpactBand';
 import { Mail, Github, Linkedin, Phone, MapPin, ArrowUp, FileText } from 'lucide-react';
 
 function App() {
@@ -44,6 +44,9 @@ function App() {
           {/* 1. Hero Section with Constellation & Rotating Word */}
           <HeroSection />
 
+          {/* Dark Full-Width Band with Large Olive Asterisk */}
+          <ImpactBand />
+
           {/* 2. Selected Work / 12-Column Projects Cards */}
           <ProjectsSection />
 
@@ -65,20 +68,12 @@ function App() {
           {/* 8. Contact Footer */}
           <footer
             id="contact"
-            className="w-full bg-bgBase abhishek-grid border-t border-line/[0.10] dark:border-white/[0.08] px-5 sm:px-8 lg:px-12 py-20 sm:py-28 text-center flex flex-col items-center justify-center relative overflow-hidden select-none transition-colors duration-300"
+            className="w-full bg-bgBase abhishek-grid border-t border-line/[0.10] dark:border-white/[0.08] px-5 sm:px-8 lg:px-12 py-20 sm:py-28 text-center flex flex-col items-center justify-center relative select-none transition-colors duration-300"
           >
             {/* Soft Ambient Ember Glow */}
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[300px] rounded-full bg-ember/[0.08] blur-[150px] pointer-events-none" />
 
-            {/* Large Olive Asterisk Decor (right-side, vertically centred, partly cropped) */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute right-[-145px] sm:right-[-120px] lg:right-[-90px] top-1/2 -translate-y-1/2 z-0 opacity-20 sm:opacity-30 lg:opacity-70"
-            >
-              <AsteriskStar size={300} color="var(--green-olive)" speed={24} />
-            </div>
-
-            <div className="max-w-4xl mx-auto z-10 relative flex flex-col items-center">
+            <div className="max-w-4xl mx-auto z-10 flex flex-col items-center">
               
               <FadeIn delay={0.1} y={20}>
                 <div className="flex items-center gap-3 mb-4 justify-center">
