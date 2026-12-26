@@ -44,7 +44,7 @@ export const AboutSection: React.FC = () => {
                 <div className="relative rounded-[28px] overflow-hidden border border-line/[0.12] dark:border-white/[0.1] bg-card shadow-xl dark:shadow-2xl p-2.5 transition-colors duration-300">
                   <div className="relative w-full aspect-[4/5] rounded-[20px] overflow-hidden bg-bgBase">
                     <img
-                      src="/adnan_profile.jpg"
+                      src="/adnan_profile_v2.jpg"
                       alt="Shaikh Adnan portrait"
                       className="w-full h-full object-cover filter brightness-[0.97] transition-transform duration-700 group-hover:scale-[1.03]"
                       loading="lazy"

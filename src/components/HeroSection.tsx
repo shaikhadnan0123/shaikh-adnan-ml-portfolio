@@ -259,7 +259,7 @@ export const HeroSection: React.FC = () => {
                 {/* Photo frame */}
                 <div className="relative w-full aspect-[4/5] rounded-[24px] overflow-hidden bg-bgBase">
                   <img
-                    src="/adnan_profile.jpg"
+                    src="/adnan_profile_v2.jpg"
                     alt="Shaikh Adnan"
                     className="w-full h-full object-cover object-top filter brightness-[0.98] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                     loading="eager"
