@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Github, ArrowUpRight, Cpu } from 'lucide-react';
+import { Github, ArrowUpRight, Cpu, ExternalLink } from 'lucide-react';
 import { FadeIn } from './FadeIn';
 
 interface Project {
@@ -13,6 +13,7 @@ interface Project {
   metrics: { label: string; value: string; colorClass: string }[];
   githubUrl: string;
   liveUrl?: string;
+  huggingFaceUrl?: string;
   videoUrl?: string;
   posterUrl?: string;
   badge: string;
@@ -21,6 +22,44 @@ interface Project {
 const projectsData: Project[] = [
   {
     num: '01',
+    category: 'Enterprise Ticket Intelligence',
+    name: 'SmartSupport AI',
+    tagline: 'TF-IDF & Linear SVM Ticket Triage Engine',
+    description:
+      'Deployed AI ticket-triage system that predicts support queue and priority, flags low-confidence tickets for human review, redacts PII, estimates rule-based SLA risk and explains predictions.',
+    highlights: [
+      '16,338 English support tickets, 10 queues and 3 priority levels',
+      'Leakage-aware near-duplicate group-aware split: 11,669 / 2,335 / 2,334',
+      'Queue test macro-F1 0.6596, priority test macro-F1 0.6181, high-priority recall 0.723',
+      'Human-review flags, PII redaction, SLA risk scoring and explainability',
+      'SHA-256-verified champion models published on Hugging Face Hub',
+    ],
+    stack: [
+      'Python',
+      'scikit-learn',
+      'TF-IDF',
+      'Linear SVM',
+      'MLflow',
+      'Hugging Face',
+      'Streamlit',
+      'FastAPI',
+      'Docker',
+      'Pytest',
+    ],
+    metrics: [
+      { label: 'Support Tickets', value: '16,338', colorClass: 'text-fg' },
+      { label: 'Queue Test Macro-F1', value: '0.6596', colorClass: 'text-ember' },
+      { label: 'High-Priority Recall', value: '0.723', colorClass: 'text-teal' },
+    ],
+    videoUrl: '/videos/smartsupport-demo.mp4',
+    posterUrl: '/videos/posters/smartsupport-poster.jpg',
+    liveUrl: 'https://smartsupportai.streamlit.app/',
+    githubUrl: 'https://github.com/shaikhadnan0123/SmartSupport-AI',
+    huggingFaceUrl: 'https://huggingface.co/Adnan014/smartsupport-ai-ticket-classifier',
+    badge: 'LIVE DEMO',
+  },
+  {
+    num: '02',
     category: 'FULL-STACK RAG // AI PLATFORM',
     name: 'IntelliDoc-AI',
     tagline: 'Enterprise Retrieval-Augmented Generation Document Engine',
@@ -44,7 +83,7 @@ const projectsData: Project[] = [
     badge: 'FEATURED CASE STUDY',
   },
   {
-    num: '02',
+    num: '03',
     category: 'GPU ACCELERATION // GENAI PLATFORM',
     name: 'internAI',
     tagline: 'Automated Resume Parsing & ATS Intelligence Engine',
@@ -68,7 +107,7 @@ const projectsData: Project[] = [
     badge: 'HACKATHON FINALIST',
   },
   {
-    num: '03',
+    num: '04',
     category: 'PREDICTIVE ML // PRODUCTION PIPELINE',
     name: 'NYC Airbnb Price Predictor',
     tagline: 'Supervised Nightly Rate Valuation Engine',
@@ -92,7 +131,7 @@ const projectsData: Project[] = [
     badge: 'PRODUCTION ML',
   },
   {
-    num: '04',
+    num: '05',
     category: 'COMPUTER VISION // DEEP LEARNING',
     name: 'BrainTumor AI',
     tagline: 'Convolutional Neural Network MRI Diagnosis System',
@@ -246,7 +285,7 @@ export const ProjectsSection: React.FC = () => {
 
           <FadeIn delay={0.2} y={15}>
             <p className="font-mono text-xs text-warmGrey uppercase tracking-wider">
-              [ 04 Production-grade ML & Full-Stack Projects ]
+              [ 05 Production-grade ML & Full-Stack Projects ]
             </p>
           </FadeIn>
         </div>
@@ -351,6 +390,18 @@ export const ProjectsSection: React.FC = () => {
                             <Github size={15} />
                             <span>Repository</span>
                           </a>
+
+                          {project.huggingFaceUrl && (
+                            <a
+                              href={project.huggingFaceUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-warmGrey hover:text-fg transition-colors px-3 py-2"
+                            >
+                              <ExternalLink size={15} />
+                              <span>Models</span>
+                            </a>
+                          )}
                         </div>
                       </div>
                     </div>
