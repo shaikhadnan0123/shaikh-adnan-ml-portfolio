@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, FileText } from 'lucide-react';
 import { FadeIn } from './FadeIn';
 import { AsteriskStar } from './AsteriskStar';
+import { HangingIdCard } from './HangingIdCard';
 import { useTheme } from '../context/themeContext';
 
 const rotatingPhrases = [
@@ -14,6 +15,7 @@ const rotatingPhrases = [
 
 export const HeroSection: React.FC = () => {
   const [index, setIndex] = useState(0);
+  const heroRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { theme } = useTheme();
   const themeRef = useRef(theme);
@@ -117,6 +119,7 @@ export const HeroSection: React.FC = () => {
 
   return (
     <section
+      ref={heroRef}
       id="hero"
       className="relative min-h-screen w-full bg-bgBase abhishek-grid flex items-center justify-center pt-28 pb-16 px-5 sm:px-8 lg:px-12 overflow-hidden select-none transition-colors duration-300"
     >
@@ -135,10 +138,10 @@ export const HeroSection: React.FC = () => {
       <div className="absolute bottom-[-10%] left-1/3 w-[450px] h-[450px] rounded-full bg-teal/[0.06] dark:bg-teal/[0.07] blur-[140px] pointer-events-none z-0" />
 
       {/* Main Container */}
-      <div className="max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center z-10">
+      <div className="max-w-7xl w-full mx-auto grid grid-cols-1 min-[1100px]:grid-cols-12 gap-10 min-[1100px]:gap-12 items-center z-10">
         
         {/* Left Column (7 cols): Headline, Bio, Mono Pills, CTAs */}
-        <div className="lg:col-span-7 flex flex-col justify-center text-left">
+        <div className="min-[1100px]:col-span-7 flex flex-col justify-center text-left">
           
           {/* Section Mono Label */}
           <FadeIn delay={0.1} y={20}>
@@ -244,82 +247,9 @@ export const HeroSection: React.FC = () => {
           </FadeIn>
         </div>
 
-        {/* Right Column (5 cols): Portrait Showcase + Stats Cards */}
-        <div className="lg:col-span-5 flex flex-col items-center lg:items-end">
-          <FadeIn delay={0.25} y={30} className="w-full max-w-md">
-            
-            {/* Card wrapper with warm glow behind it */}
-            <div className="relative group">
-              {/* Warm Ember Glow behind portrait */}
-              <div className="absolute -inset-1 rounded-[36px] bg-gradient-to-b from-ember/25 via-transparent to-purple/15 blur-xl opacity-50 dark:opacity-60 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-
-              {/* Main Card Container */}
-              <div className="relative rounded-[32px] overflow-hidden border border-line/[0.12] dark:border-white/[0.1] bg-card/90 backdrop-blur-md shadow-xl dark:shadow-2xl p-3 transition-colors duration-300">
-                
-                {/* Photo frame */}
-                <div className="relative w-full aspect-[4/5] rounded-[24px] overflow-hidden bg-bgBase">
-                  <img
-                    src="/adnan_profile_v2.jpg"
-                    alt="Shaikh Adnan"
-                    className="w-full h-full object-cover object-top filter brightness-[0.98] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                    loading="eager"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/10 dark:from-[#181614]/90 dark:via-transparent dark:to-black/20 pointer-events-none" />
-
-                  {/* Top-Right Floating "Currently Building" Badge */}
-                  <div className="absolute top-3.5 right-3.5 bg-card/90 backdrop-blur-md border border-line/[0.14] dark:border-white/[0.12] rounded-xl px-3.5 py-2 shadow-xl select-none">
-                    <div className="flex items-center gap-1.5 mb-0.5">
-                      <span className="relative flex h-2 w-2">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal opacity-75" />
-                        <span className="relative inline-flex rounded-full h-2 w-2 bg-teal" />
-                      </span>
-                      <span className="font-mono text-[9px] uppercase tracking-wider text-warmGrey">
-                        Currently Building
-                      </span>
-                    </div>
-                    <p className="text-xs font-medium text-fg whitespace-nowrap">
-                      IntelliDoc-AI & ML Pipelines
-                    </p>
-                  </div>
-
-                  {/* Bottom Portrait Info */}
-                  <div className="absolute bottom-3 left-3 right-3 bg-card/90 backdrop-blur-md border border-line/[0.12] dark:border-white/[0.08] rounded-2xl p-3.5 text-left shadow-lg">
-                    <div className="flex justify-between items-start mb-1">
-                      <div>
-                        <h3 className="font-display font-semibold text-base text-fg tracking-tight">
-                          Shaikh Adnan
-                        </h3>
-                        <p className="text-xs text-warmGrey font-sans">
-                          B.E. AI & ML · Osmania University
-                        </p>
-                      </div>
-                      <span className="px-2 py-0.5 rounded font-mono text-[10px] uppercase text-ember bg-ember/10 border border-ember/20">
-                        2022–2026
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* 3 Quick Stats Under Photo */}
-                <div className="grid grid-cols-3 gap-2 mt-3 pt-3 border-t border-line/[0.08] dark:border-white/[0.06] text-center">
-                  <div className="py-1">
-                    <span className="block font-display font-bold text-lg text-fg">8.08</span>
-                    <span className="block font-mono text-[10px] uppercase text-warmGrey tracking-wider">CGPA</span>
-                  </div>
-                  <div className="py-1 border-x border-line/[0.08] dark:border-white/[0.06]">
-                    <span className="block font-display font-bold text-lg text-ember">18.5x</span>
-                    <span className="block font-mono text-[10px] uppercase text-warmGrey tracking-wider">cuDF Speed</span>
-                  </div>
-                  <div className="py-1">
-                    <span className="block font-display font-bold text-lg text-teal">100+</span>
-                    <span className="block font-mono text-[10px] uppercase text-warmGrey tracking-wider">DSA Solved</span>
-                  </div>
-                </div>
-
-              </div>
-            </div>
-
-          </FadeIn>
+        {/* Right Column (5 cols): Draggable Hanging Developer ID Card */}
+        <div className="min-[1100px]:col-span-5 flex flex-col items-center min-[1100px]:items-end">
+          <HangingIdCard heroRef={heroRef} />
         </div>
 
       </div>
